@@ -19,7 +19,7 @@ uv run main.py --input-file "ZOOM0001.WAV" --output-dir "/path/to/output"
 # shorthand
 uv run main.py -i "ZOOM0001.WAV" -o "/path/to/output"
 
-# omit output arg to default to current dir
+# omit output arg to default to input file dir
 uv run main.py -i "ZOOM0001.WAV"
 ```
 

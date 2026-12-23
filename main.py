@@ -1,5 +1,4 @@
 import argparse
-import datetime
 import librosa
 import numpy as np
 import soundfile as sf
@@ -25,8 +24,9 @@ def main():
     if output_dir is None:
         output_dir = os.path.dirname(os.path.abspath(input_file))
     prefix = args.prefix
+    input_stem = os.path.splitext(os.path.basename(input_file))[0]
 
-    print(f"Processing {input_file}, saving tracks to {output_dir}/{prefix}")
+    print(f"Processing {input_file}, saving tracks to {os.path.join(output_dir, f'{prefix}{input_stem}_track_XX.wav')}")
 
     # === LOAD AUDIO IN STEREO ===
     y_stereo, sr = sf.read(input_file, always_2d=True)
@@ -57,18 +57,18 @@ def main():
     # === EXPORT SONGS FROM ORIGINAL STEREO AUDIO ===
     os.makedirs(output_dir, exist_ok=True)
 
-    timestamp = datetime.datetime.now().strftime("%Y_%m_%d_%H_%M_%S")
-
-    for i, (start, end) in enumerate(segments):
+    track_num = 1
+    for start, end in segments:
         duration = end - start
         if duration < MIN_SONG_LEN_SEC:
             continue
         start_sample = int(start * sr)
         end_sample = int(end * sr)
         chunk = y_stereo[start_sample:end_sample]
-        out_path = os.path.join(output_dir, f"{prefix}track_{i+1}_{timestamp}.wav")
+        out_path = os.path.join(output_dir, f"{prefix}{input_stem}_track_{track_num:02d}.wav")
         sf.write(out_path, chunk, sr)
         print(f"Exported {out_path} [{duration:.2f} sec]")
+        track_num += 1
 
     print("Done.")
 
