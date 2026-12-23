@@ -30,3 +30,16 @@ Batch-convert resulting files to mp3 via `ffmpeg`:
 ```bash
 for f in *.wav; do ffmpeg -i "$f" "${f%.wav}.mp3"; done
 ```
+
+## OPTIONS
+
+`-i INPUT_FILE`, `--input-file INPUT_FILE`
+: **(Required)** Path to the input `.wav` file to process.
+
+`-o OUTPUT_DIR`, `--output-dir OUTPUT_DIR`
+: Directory where extracted `.wav` tracks are written. Created automatically if it does not exist. Defaults to the directory containing `INPUT_FILE`.
+
+`-p PREFIX`, `--prefix PREFIX`
+: Optional text prepended directly to each generated output filename. No separator is added automatically, so include a trailing underscore or hyphen if desired (for example, `-p "set1_"`). Defaults to an empty string (`""`).
+
+`-h`, `--help`
